@@ -527,6 +527,12 @@ button { -webkit-appearance: none; appearance: none; }
 /* mandala rings stay fully inside the screen on every device */
 .hero > .mandala { width: min(94vw, 880px); opacity: .24; }
 .blessing .mandala2 { width: min(94vw, 760px); }
+
+/* optical centring helpers */
+.names .nm, .signoff .who, .lt2 { position: relative; }
+.wax i { position: relative; }
+.names .n1 { left: -.116em; }
+.names .n2 { left: -.09em; }
 </style>
 </head>
 <body class="locked">
@@ -870,6 +876,33 @@ button { -webkit-appearance: none; appearance: none; }
   }
   tick();
   setInterval(tick, 1000);
+
+  /* ---------- Optical centring: names sit on the centre line of the page and of the gold ring ---------- */
+  var inkCtx = document.createElement("canvas").getContext("2d");
+  function centreInk() {
+    if (!inkCtx) return;
+    var els = document.querySelectorAll(".names .nm, .signoff .who, .lt2, .wax i");
+    for (var i = 0; i < els.length; i++) {
+      var n = els[i], cs = getComputedStyle(n);
+      inkCtx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      var m = inkCtx.measureText(n.textContent.replace(/\s+/g, " ").trim());
+      if (typeof m.actualBoundingBoxRight !== "number") return;
+      var fs = parseFloat(cs.fontSize) || 16;
+      var off = ((m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2 - m.width / 2) / fs;
+      n.style.left = (-off).toFixed(4) + "em";
+    }
+  }
+  function alignRing() {
+    var ring = document.querySelector(".hero > .mandala"), nm = document.querySelector(".names"), hero = document.getElementById("hero");
+    if (!ring || !nm || !hero) return;
+    var hr = hero.getBoundingClientRect(), nr = nm.getBoundingClientRect();
+    ring.style.top = ((nr.top - hr.top) + nr.height / 2) + "px";
+  }
+  function tidy() { centreInk(); alignRing(); }
+  tidy();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(tidy);
+  window.addEventListener("load", tidy);
+  window.addEventListener("resize", tidy);
 })();
 </script>
 </body>
