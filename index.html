@@ -326,7 +326,7 @@ body.locked { overflow: hidden; }
   box-shadow: 0 8px 18px rgba(63,107,80,.35); animation: hop 2.4s ease-in-out infinite;
 }
 .pin::after { content: ""; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
-/* hop: see transform version at end of stylesheet */
+@keyframes hop { 0%, 60%, 100% { top: 0; } 30% { top: -12px; } }
 @keyframes ripple { 0%, 40% { transform: scale(.4); opacity: 0; } 55% { opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
 .map-card h3 { font-family: var(--serif); font-size: 1.5rem; margin: 0 0 .4rem; }
 .map-card address { font-style: normal; color: var(--ink-soft); max-width: 28rem; margin: 0 auto 1.5rem; }
@@ -537,11 +537,6 @@ button { -webkit-appearance: none; appearance: none; }
 .names .n1 { left: -.116em; }
 .names .n2 { left: -.09em; }
 
-/* ---- Buttery envelope: hold every looping animation until the envelope has gone ---- */
-.js body:not(.revealed) *:not(.cover):not(.cover *),
-.js body:not(.revealed) *:not(.cover):not(.cover *)::before,
-.js body:not(.revealed) *:not(.cover):not(.cover *)::after { animation-play-state: paused !important; }
-@keyframes hop { 0%, 60%, 100% { transform: translateY(0) rotate(-45deg); } 30% { transform: translateY(-12px) rotate(-45deg); } }
 </style>
 </head>
 <body class="locked">
@@ -710,7 +705,6 @@ button { -webkit-appearance: none; appearance: none; }
     stars.appendChild(w);
   }
   function shoot() {
-    if (!document.body.classList.contains("revealed")) return;
     var sw = stars.offsetWidth, sh = stars.offsetHeight;
     var sx = 180 + Math.random() * 160, sy = 70 + Math.random() * 110;
     var s = document.createElement("span");
@@ -801,7 +795,7 @@ button { -webkit-appearance: none; appearance: none; }
       requestAnimationFrame(function () { document.body.classList.add("revealed"); });
     }, 3500);
     setTimeout(function () { celebrate(); }, 4300);
-    setTimeout(function () { document.body.classList.remove("locked"); cover.classList.add("gone"); checkReveal(); }, 3700);
+    setTimeout(function () { document.body.classList.remove("locked"); cover.classList.add("gone"); }, 3700);
   }
   cover.addEventListener("click", openCover);
 
@@ -809,7 +803,6 @@ button { -webkit-appearance: none; appearance: none; }
   var rv = Array.prototype.slice.call(document.querySelectorAll(".rv"));
   rv.forEach(function (el, i) { el.style.setProperty("--d", ((i % 3) * .08) + "s"); });
   function checkReveal() {
-    if (document.body.classList.contains("locked")) return;
     var vh = window.innerHeight || document.documentElement.clientHeight;
     rv = rv.filter(function (el) {
       var r = el.getBoundingClientRect();
