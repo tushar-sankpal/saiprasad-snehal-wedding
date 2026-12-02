@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <title>Saiprasad &amp; Snehal – Wedding Invitation</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💍%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#FDF4F1">
@@ -233,7 +234,7 @@ body.locked { overflow: hidden; }
 
 .shloka { font-family: var(--deva); color: var(--gold-soft); font-size: clamp(1.15rem, 3.5vw, 1.5rem); margin: 0 0 1.5rem; }
 .together { margin: 0 0 .75rem; color: #EBC9D5; font-style: italic; font-family: var(--serif); font-size: 1.15rem; }
-.names { font-family: var(--script); font-weight: 400; line-height: 1.12; margin: 0; font-size: clamp(4.4rem, 22vw, 9.5rem); }
+.names { font-family: var(--script); font-weight: 400; line-height: 1.12; margin: 0; font-size: clamp(3.4rem, 19.5vw, 9.5rem); font-size: clamp(3.4rem, min(19.5vw, 18vh), 9.5rem); }
 .names .nm {
   display: block; color: #FFFFFF; width: fit-content; margin: 0 auto; padding: .02em .2em .08em;
   text-shadow: 0 3px 18px rgba(0,0,0,.28);
@@ -499,6 +500,33 @@ body.revealed .toran { animation: dropin 1.8s .3s cubic-bezier(.22,.8,.3,1) both
 .fx.go .petal, .fx.go .spark { animation-play-state: running; }
 /* hero content stays hidden until the cover has gone, then animates in */
 .js body:not(.revealed) :is(.shloka, .together, .names, .request, .date-line, .muhurat, .hashtag, .scroll-hint, .toran) { opacity: 0; }
+
+/* ---- Device & browser robustness ---- */
+:root { color-scheme: light only; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
+body { max-width: 100%; }
+button, .btn, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { -webkit-appearance: none; appearance: none; }
+/* fallbacks for browsers without the inset shorthand */
+.cover, .eback, .efront, .hero::before, .hero > .stars, .fx { top: 0; right: 0; bottom: 0; left: 0; }
+/* notched phones in landscape */
+.hero, .blessing, .section { padding-left: max(1.25rem, env(safe-area-inset-left, 0px)); padding-right: max(1.25rem, env(safe-area-inset-right, 0px)); }
+.lt2 { font-size: clamp(1.8rem, 7.6vw, 3rem); }
+.hearts { display: block; width: max-content; max-width: 100%; margin-left: auto; margin-right: auto; letter-spacing: .3em; padding-left: .3em; }
+/* envelope scales with the screen height too (landscape phones) */
+.cover { --ew: min(88vw, 400px, 78vh); }
+@supports (height: 100dvh) { .cover { --ew: min(88vw, 400px, 78dvh); } }
+.env { width: var(--ew); height: calc(var(--ew) * .68); }
+.taphint { top: calc(46% + var(--ew) * .34 + 2.4rem); }
+@media (max-height: 520px) {
+  .cover.open .letter { transform: translate3d(0, -52%, 0) scale(1.03); }
+  .lt2 { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+  .hero { padding-top: 7rem; }
+}
+
+/* mandala rings stay fully inside the screen on every device */
+.hero > .mandala { width: min(94vw, 880px); opacity: .24; }
+.blessing .mandala2 { width: min(94vw, 760px); }
 </style>
 </head>
 <body class="locked">
